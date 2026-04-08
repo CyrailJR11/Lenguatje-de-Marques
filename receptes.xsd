@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema attributeFormDefault="unqualified" elementFormDefault="qualified" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:element name="receptes">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="recepta" maxOccurs="unbounded" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+
+              <!-- Autor és opcional (test 5 válid, test 6 inválid por DNI) -->
+              <xs:element name="autor" minOccurs="0" maxOccurs="1">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element type="xs:string" name="nom"/>
+                    <!-- DNI: 8 dígits seguits d'una lletra majúscula (test 6) -->
+                    <xs:element name="dni">
+                      <xs:simpleType>
+                        <xs:restriction base="xs:string">
+                          <xs:pattern value="[0-9]{8}[A-Z]"/>
+                        </xs:restriction>
+                      </xs:simpleType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+
+              <!-- Nom de la recepta -->
+              <xs:element type="xs:string" name="nom"/>
+
+              <!-- Ingredients és opcional (test 1 válid amb ingredients) -->
+              <xs:element name="ingredients" minOccurs="0" maxOccurs="1">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="ingredient" maxOccurs="unbounded" minOccurs="1">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="quantitat">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <!-- Valor ha de ser un número, no text (test 2) -->
+                                <xs:element name="valor" type="xs:decimal"/>
+                                <xs:element name="mesura" type="xs:string"/>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+                          <xs:element type="xs:string" name="nom"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+
+              <!-- Passos: mínim 1 pas obligatori (test 3) -->
+              <xs:element name="passos">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element type="xs:string" name="pas" maxOccurs="unbounded" minOccurs="1"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+
+            </xs:sequence>
+
+            <!-- Dificultat: entre 0 i 10 inclosos (test 4) -->
+            <xs:attribute name="dificultat" use="required">
+              <xs:simpleType>
+                <xs:restriction base="xs:integer">
+                  <xs:minInclusive value="0"/>
+                  <xs:maxInclusive value="10"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+
+            <!-- Categoria: opcional, només primer/segon/postre/altres (test 7 i 8) -->
+            <xs:attribute name="categoria" use="optional">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="primer"/>
+                  <xs:enumeration value="segon"/>
+                  <xs:enumeration value="postre"/>
+                  <xs:enumeration value="altres"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>
